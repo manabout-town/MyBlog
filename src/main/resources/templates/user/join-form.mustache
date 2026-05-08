@@ -1,0 +1,39 @@
+{{> layout/header}}
+
+<main class="page">
+    <section class="form-shell">
+        <form class="card form-card" action="/join" method="post">
+            <h2 class="form-title">회원가입</h2>
+
+            <div class="field">
+                <label for="username">사용자명</label>
+                <input class="input" id="username" name="username" type="text"
+                       required autofocus autocomplete="username">
+                <span class="hint">사용자명은 중복될 수 없습니다.</span>
+            </div>
+
+            <div class="field">
+                <label for="password">비밀번호</label>
+                <input class="input" id="password" name="password" type="password"
+                       required autocomplete="new-password">
+            </div>
+
+            <div class="field">
+                <label for="email">이메일</label>
+                <input class="input" id="email" name="email" type="email"
+                       required autocomplete="email">
+            </div>
+
+            <div class="form-actions">
+                <a class="btn" href="/">취소</a>
+                <button class="btn btn-primary" type="submit">가입</button>
+            </div>
+
+            <p class="form-foot">
+                이미 계정이 있으신가요? <a href="/login-form">로그인</a>
+            </p>
+        </form>
+    </section>
+</main>
+
+{{> layout/footer}}

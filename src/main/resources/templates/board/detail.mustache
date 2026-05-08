@@ -1,0 +1,30 @@
+{{> layout/header}}
+
+<main class="page">
+    <article class="card detail">
+        <h1 class="detail-title">{{board.title}}</h1>
+        <div class="detail-meta">
+            <span class="author">{{board.username}}</span>
+            <span aria-hidden="true">·</span>
+            <time>{{board.createdAt}}</time>
+        </div>
+        <div class="detail-content">{{board.content}}</div>
+    </article>
+
+    <div class="detail-actions">
+        <div class="left">
+            <a class="btn" href="/">목록으로</a>
+        </div>
+        <div class="right">
+            {{#board.owner}}
+                <a class="btn" href="/board/{{board.id}}/update-form">글 수정</a>
+                <form class="inline-form" action="/board/{{board.id}}/delete" method="post"
+                      onsubmit="return confirm('정말 삭제하시겠습니까?');">
+                    <button class="btn btn-danger" type="submit">글 삭제</button>
+                </form>
+            {{/board.owner}}
+        </div>
+    </div>
+</main>
+
+{{> layout/footer}}

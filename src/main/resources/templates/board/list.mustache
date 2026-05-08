@@ -1,0 +1,27 @@
+{{> layout/header}}
+
+<main class="page">
+    <div class="page-head">
+        <h2 class="page-title">전체 게시글</h2>
+        {{#sessionUser}}
+            <a class="btn btn-primary" href="/board/save-form">글쓰기</a>
+        {{/sessionUser}}
+    </div>
+
+    <ul class="post-list">
+        {{#boardList}}
+            <li class="post-item">
+                <a class="post-title" href="/board/{{id}}">{{title}}</a>
+                <div class="post-meta">
+                    <span class="author">{{username}}</span>
+                    <time>{{createdAt}}</time>
+                </div>
+            </li>
+        {{/boardList}}
+        {{^boardList}}
+            <li class="empty">아직 게시글이 없습니다.</li>
+        {{/boardList}}
+    </ul>
+</main>
+
+{{> layout/footer}}
