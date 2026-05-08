@@ -19,7 +19,7 @@
             {{#board.owner}}
                 <a class="btn" href="/board/{{board.id}}/update-form">글 수정</a>
                 <form class="inline-form" action="/board/{{board.id}}/delete" method="post"
-                      onsubmit="return confirm('정말 삭제하시겠습니까?');">
+                      data-confirm="정말 삭제하시겠습니까?">
                     <button class="btn btn-danger" type="submit">글 삭제</button>
                 </form>
             {{/board.owner}}
